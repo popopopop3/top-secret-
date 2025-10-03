@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>秘密動画</title>
+  <style>
+    body{font-family:system-ui, -apple-system, "Segoe UI", Roboto, "ヒラギノ角ゴ ProN", "Hiragino Kaku Gothic ProN"; padding:20px; text-align:center;}
+    #video{display:none; margin-top:20px;}
+    input{padding:8px; font-size:16px;}
+    button{padding:8px 12px; font-size:16px; margin-left:8px; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <h2>パスワードを入れてね</h2>
+  <input id="pw" type="password" placeholder="パスワード"/>
+  <button id="ok">入る</button>
+
+  <div id="video" aria-hidden="true">
+    <!-- YouTube動画埋め込み -->
+    <iframe id="yt" width="560" height="315"
+      src="https://www.youtube.com/embed/tb7XS-rUL_o"
+      frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    const SECRET = "Thisisescapism";
+    document.getElementById('ok').addEventListener('click', check);
+    function check(){
+      const val = document.getElementById('pw').value;
+      if(val === SECRET){
+        document.getElementById('video').style.display = 'block';
+        document.getElementById('video').setAttribute('aria-hidden','false');
+        document.getElementById('yt').focus?.();
+      } else {
+        alert('修行が足りない');
+      }
+    }
+    document.getElementById('pw').addEventListener('keypress', function(e){
+      if(e.key === 'Enter') check();
+    });
+  </script>
+</body>
+</html>
